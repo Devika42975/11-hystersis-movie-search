@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Search - Netflix Style</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Netflix-style Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">🎬 MovieFlix</div>
+            <div class="header-controls">
+                <div class="search-container">
+                    <input type="text" id="search-input" class="search-input" placeholder="Search movies...">
+                </div>
+                <select id="language-filter" class="language-filter">
+                    <option value="">All Languages</option>
+                    <option value="en">English</option>
+                    <option value="te">Telugu</option>
+                    <option value="ta">Tamil</option>
+                    <option value="hi">Hindi</option>
+                </select>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Loading Spinner -->
+        <div id="loading" class="loading-spinner hidden">
+            <div class="spinner"></div>
+            <p>Loading movies...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div id="error" class="error-message hidden"></div>
+
+        <!-- Popular Movies Section (shown when no search) -->
+        <section id="popular-section" class="section">
+            <h2 class="section-title">Popular Movies</h2>
+            <div id="popular-grid" class="movies-grid"></div>
+        </section>
+
+        <!-- Search Results Section -->
+        <section id="results-section" class="section hidden">
+            <h2 class="section-title">Search Results</h2>
+            <div id="results-grid" class="movies-grid"></div>
+        </section>
+
+        <!-- No Results Message -->
+        <div id="no-results" class="no-results hidden">
+            <p>No movies found. Try a different search.</p>
+        </div>
+    </main>
+
+    <!-- Movie Detail Modal -->
+    <div id="movie-modal" class="modal hidden">
+        <div class="modal-content">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body">
+                <img id="modal-poster" class="modal-poster" src="" alt="">
+                <div class="modal-info">
+                    <h2 id="modal-title"></h2>
+                    <div class="modal-meta">
+                        <span id="modal-year"></span>
+                        <span id="modal-rating" class="rating"></span>
+                        <span id="modal-language" class="language-badge"></span>
+                    </div>
+                    <p id="modal-overview"></p>
+                    <button class="btn-play">▶ Play</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
